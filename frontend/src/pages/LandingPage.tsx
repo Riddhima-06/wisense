@@ -19,7 +19,7 @@ import {
 import { WiSenseLogo } from '@/components/layout/WiSenseLogo'
 import { Button, Badge } from '@/components/ui'
 
-const GITHUB_URL = import.meta.env.VITE_GITHUB_URL || 'https://github.com/your-org/wisense'
+const GITHUB_URL = import.meta.env.VITE_GITHUB_URL || 'https://github.com/Riddhima-06/wisense'
 
 export function LandingPage() {
   return (
