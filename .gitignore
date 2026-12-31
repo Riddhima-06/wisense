@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Environment & Secrets
+.env
+backend/.env
+frontend/.env.local
+
+# Runtime storage (datasets, trained models, local dev db)
+storage/datasets/*
+!storage/datasets/.gitkeep
+storage/models/*
+!storage/models/.gitkeep
+storage/reports/*
+!storage/reports/.gitkeep
+storage/samples/*
+!storage/samples/.gitkeep
+*.db
+*.sqlite3
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

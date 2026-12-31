@@ -1,0 +1,1 @@
+"""WiSense FastAPI backend package."""
