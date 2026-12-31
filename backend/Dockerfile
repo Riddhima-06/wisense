@@ -13,7 +13,11 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 
 COPY backend/requirements.txt /app/backend/requirements.txt
-RUN pip install --no-cache-dir -r /app/backend/requirements.txt
+RUN pip install --no-cache-dir --extra-index-url https://download.pytorch.org/whl/cpu \
+    torch==2.6.0+cpu \
+    && grep -v '^torch==' /app/backend/requirements.txt > /tmp/req_no_torch.txt \
+    && pip install --no-cache-dir -r /tmp/req_no_torch.txt \
+    && rm -f /tmp/req_no_torch.txt
 
 COPY ml /app/ml
 COPY backend /app/backend

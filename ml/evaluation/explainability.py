@@ -5,7 +5,6 @@ input-gradient saliency, and SHAP (where compatible), paired with explicit limit
 from typing import Any
 
 import numpy as np
-import torch
 from sklearn.inspection import permutation_importance
 
 COMMON_LIMITATIONS = [
@@ -110,6 +109,8 @@ def compute_explainability(
 
     # Deep learning (1D CNN, LSTM, CNN-LSTM): Input-gradient subcarrier saliency
     try:
+        import torch
+
         model_obj.eval()
         n_eval = min(len(x_test), 32)
         tx = torch.tensor(x_test[:n_eval], dtype=torch.float32, requires_grad=True)

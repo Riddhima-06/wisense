@@ -177,6 +177,20 @@ npm test
 
 ## 17. Deployment
 
+### One-Click Cloud Deployment (Render — Free PostgreSQL + Unified Full-Stack Docker)
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/Riddhima-06/wisense)
+
+Clicking **Deploy to Render** reads [`render.yaml`](render.yaml), builds the unified full-stack [`Dockerfile`](Dockerfile) (React SPA + FastAPI + WebSockets + CPU-only PyTorch), provisions a managed PostgreSQL database (`wisense-db`), runs Alembic migrations automatically, and exposes your public `https://<your-service>.onrender.com` URL.
+
+### Hugging Face Spaces (Free 16 GB RAM Docker Hosting — Best for Deep Learning)
+
+1. Create a new **Docker** Space on https://huggingface.co/new-space.
+2. Push this repository (root [`Dockerfile`](Dockerfile) builds both frontend & backend; set Space `app_port: 8000`).
+3. Your full application (including PyTorch 1D-CNN / LSTM / CNN-LSTM training with 16 GB RAM) will be live at `https://<username>-<space-name>.hf.space`.
+
+### Docker Compose (Self-Hosted)
+
 `docker-compose.yml` provisions `db` (PostgreSQL 16 with healthcheck), `backend` (auto-runs `alembic upgrade head` on boot + Uvicorn), and `frontend` (multi-stage Vite build served by Nginx with `/api/` and `/ws/` reverse proxying). Change `SECRET_KEY` and PostgreSQL credentials via environment variables before deploying outside localhost.
 
 ## 18. Hardware Integration

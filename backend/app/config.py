@@ -30,7 +30,11 @@ class Settings(BaseSettings):
 
     @property
     def resolved_database_url(self) -> str:
-        url = self.database_url
+        url = self.database_url.strip()
+        if url.startswith("postgres://"):
+            return "postgresql+psycopg://" + url[len("postgres://") :]
+        if url.startswith("postgresql://") and "+psycopg" not in url:
+            return "postgresql+psycopg://" + url[len("postgresql://") :]
         if url.startswith("sqlite:///./"):
             rel = url[len("sqlite:///./") :]
             return f"sqlite:///{(ROOT_DIR / rel).as_posix()}"
